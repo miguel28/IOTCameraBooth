@@ -20,9 +20,7 @@ namespace IOTCameraBooth
 {
     public sealed partial class UploadProgressPage : Page
     {
-        // Reemplaza con los datos de tu archivo client_secret_...json
         private const string AlbumTitle = "Boda Rubí y Miguel - Fotos";
-
 
         private static readonly HttpClient _http = new HttpClient();
 
