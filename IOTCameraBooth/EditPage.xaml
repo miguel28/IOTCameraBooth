@@ -1,0 +1,118 @@
+﻿<Page
+    x:Class="IOTCameraBooth.EditPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:IOTCameraBooth"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="#1A1817">
+
+    <Grid>
+        <!-- Fondo sutil con degradado cálido elegante -->
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#1F1C1A" Offset="0.0"/>
+                <GradientStop Color="#141211" Offset="1.0"/>
+            </LinearGradientBrush>
+        </Grid.Background>
+
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Encabezado elegante -->
+        <StackPanel Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="7"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
+            <TextBlock Text="✦ " FontSize="28" Foreground="#D4AF37" VerticalAlignment="Center"/>
+            <TextBlock Text="Rubí &amp; Miguel • ¡Personaliza tu recuerdo!"
+                       FontSize="32"
+                       FontFamily="Georgia"
+                       FontStyle="Italic"
+                       Foreground="#FAF6F0"
+                       VerticalAlignment="Center"/>
+            <TextBlock Text=" ✦" FontSize="28" Foreground="#D4AF37" VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <!-- Marco elegante alrededor de la foto y el canvas de stickers -->
+        <Border Grid.Row="1" Grid.RowSpan="9" Grid.Column="0" Grid.ColumnSpan="9"
+                Margin="24,4,24,4"
+                CornerRadius="18"
+                BorderBrush="#D4AF37"
+                BorderThickness="2"
+                Background="#0E0D0C">
+            <Grid>
+                <Image x:Name="imgViewer"
+                       Stretch="Uniform"
+                       AllowDrop="True"
+                       DragOver="dropEmojiList_DragOver"
+                       Drop="dropEmojiList_Drop"/>
+                <Canvas x:Name="canvas"
+                        Background="Transparent"
+                        AllowDrop="True"
+                        DragOver="dropEmojiList_DragOver"
+                        Drop="dropEmojiList_Drop"
+                        DragEnter="canvas_DragEnter"
+                        DragLeave="canvas_DragLeave"/>
+            </Grid>
+        </Border>
+
+        <!-- Botón Back (Secundario, elegante y discreto) -->
+        <Button x:Name="btnBack"
+                Content="↺ Repetir"
+                Grid.Row="10" Grid.RowSpan="1"
+                Grid.Column="2" Grid.ColumnSpan="2"
+                FontSize="26"
+                FontFamily="HelveticaNeue"
+                Click="btnBack_Click"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"
+                Margin="12,8"
+                Background="#2A2623"
+                Foreground="#FAF6F0"
+                BorderBrush="#8C7853"
+                BorderThickness="1.5"
+                CornerRadius="14"/>
+
+        <!-- Botón Done (Principal, dorado boda para destacar) -->
+        <Button x:Name="btnDone"
+                Content="✓ Listo"
+                Grid.Row="10" Grid.RowSpan="1"
+                Grid.Column="5" Grid.ColumnSpan="2"
+                FontSize="28"
+                FontWeight="SemiBold"
+                FontFamily="HelveticaNeue"
+                Click="btnDone_Click"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"
+                Margin="12,8"
+                Background="#D4AF37"
+                Foreground="#1A1817"
+                BorderBrush="#F3E5AB"
+                BorderThickness="1.5"
+                CornerRadius="14"/>
+    </Grid>
+</Page>

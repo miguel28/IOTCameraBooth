@@ -1,0 +1,334 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
+    <ProjectGuid>{F8DCD7E2-D19A-493E-8637-742B717E434A}</ProjectGuid>
+    <OutputType>AppContainerExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>IOTCameraBooth</RootNamespace>
+    <AssemblyName>IOTCameraBooth</AssemblyName>
+    <DefaultLanguage>en-US</DefaultLanguage>
+    <TargetPlatformIdentifier>UAP</TargetPlatformIdentifier>
+    <TargetPlatformVersion Condition=" '$(TargetPlatformVersion)' == '' ">10.0.26100.0</TargetPlatformVersion>
+    <TargetPlatformMinVersion>10.0.26100.0</TargetPlatformMinVersion>
+    <MinimumVisualStudioVersion>14</MinimumVisualStudioVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{A5A43C5B-DE2A-4C0C-9213-0A381AF9435A};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WindowsXamlEnableOverview>true</WindowsXamlEnableOverview>
+    <PackageCertificateKeyFile>
+    </PackageCertificateKeyFile>
+    <GenerateAppInstallerFile>False</GenerateAppInstallerFile>
+    <PackageCertificateThumbprint>DC4A77D066D3FEDE676350A6070E14A261E6B81B</PackageCertificateThumbprint>
+    <AppxPackageSigningTimestampDigestAlgorithm>SHA256</AppxPackageSigningTimestampDigestAlgorithm>
+    <AppxAutoIncrementPackageRevision>False</AppxAutoIncrementPackageRevision>
+    <AppxSymbolPackageEnabled>False</AppxSymbolPackageEnabled>
+    <GenerateTestArtifacts>False</GenerateTestArtifacts>
+    <AppxBundle>Never</AppxBundle>
+    <HoursBetweenUpdateChecks>0</HoursBetweenUpdateChecks>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x86\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE;NETFX_CORE;WINDOWS_UWP</DefineConstants>
+    <NoWarn>;2008</NoWarn>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <ErrorReport>prompt</ErrorReport>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
+    <OutputPath>bin\x86\Release\</OutputPath>
+    <DefineConstants>TRACE;NETFX_CORE;WINDOWS_UWP</DefineConstants>
+    <Optimize>true</Optimize>
+    <NoWarn>;2008</NoWarn>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <ErrorReport>prompt</ErrorReport>
+    <Prefer32Bit>true</Prefer32Bit>
+    <UseDotNetNativeToolchain>true</UseDotNetNativeToolchain>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|ARM'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\ARM\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE;NETFX_CORE;WINDOWS_UWP</DefineConstants>
+    <NoWarn>;2008</NoWarn>
+    <DebugType>full</DebugType>
+    <PlatformTarget>ARM</PlatformTarget>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <ErrorReport>prompt</ErrorReport>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|ARM'">
+    <OutputPath>bin\ARM\Release\</OutputPath>
+    <DefineConstants>TRACE;NETFX_CORE;WINDOWS_UWP</DefineConstants>
+    <Optimize>true</Optimize>
+    <NoWarn>;2008</NoWarn>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>ARM</PlatformTarget>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <ErrorReport>prompt</ErrorReport>
+    <Prefer32Bit>true</Prefer32Bit>
+    <UseDotNetNativeToolchain>true</UseDotNetNativeToolchain>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x64\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE;NETFX_CORE;WINDOWS_UWP</DefineConstants>
+    <NoWarn>;2008</NoWarn>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <ErrorReport>prompt</ErrorReport>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutputPath>bin\x64\Release\</OutputPath>
+    <DefineConstants>TRACE;NETFX_CORE;WINDOWS_UWP</DefineConstants>
+    <Optimize>true</Optimize>
+    <NoWarn>;2008</NoWarn>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <ErrorReport>prompt</ErrorReport>
+    <Prefer32Bit>true</Prefer32Bit>
+    <UseDotNetNativeToolchain>true</UseDotNetNativeToolchain>
+  </PropertyGroup>
+  <PropertyGroup>
+    <RestoreProjectStyle>PackageReference</RestoreProjectStyle>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DeveloperControlPage.xaml.cs">
+      <DependentUpon>DeveloperControlPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="EditPage.xaml.cs">
+      <DependentUpon>EditPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Image.cs" />
+    <Compile Include="MainPage.xaml.cs">
+      <DependentUpon>MainPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Prop.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SharedGlobals.cs" />
+    <Compile Include="StartScreen.xaml.cs">
+      <DependentUpon>StartScreen.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UploadCompletePage.xaml.cs">
+      <DependentUpon>UploadCompletePage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UploadProgressPage.xaml.cs">
+      <DependentUpon>UploadProgressPage.xaml</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <AppxManifest Include="Package.appxmanifest">
+      <SubType>Designer</SubType>
+    </AppxManifest>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Assets\Background\camera.png" />
+    <Content Include="Assets\Background\camera2.png" />
+    <Content Include="Assets\Background\collage.jpeg" />
+    <Content Include="Assets\Buttons\BackButton.png" />
+    <Content Include="Assets\Buttons\CameraButton.png" />
+    <Content Include="Assets\Props\001-happy.png" />
+    <Content Include="Assets\Props\002-laughing.png" />
+    <Content Include="Assets\Props\003-crying.png" />
+    <Content Include="Assets\Props\004-angry.png" />
+    <Content Include="Assets\Props\005-tongue.png" />
+    <Content Include="Assets\Props\006-angry-1.png" />
+    <Content Include="Assets\Props\007-wink.png" />
+    <Content Include="Assets\Props\008-disappointed.png" />
+    <Content Include="Assets\Props\009-sad.png" />
+    <Content Include="Assets\Props\010-embarrassed.png" />
+    <Content Include="Assets\Props\011-surprised.png" />
+    <Content Include="Assets\Props\012-sad-1.png" />
+    <Content Include="Assets\Props\013-kiss.png" />
+    <Content Include="Assets\Props\014-thinking.png" />
+    <Content Include="Assets\Props\015-angel.png" />
+    <Content Include="Assets\Props\016-nerd.png" />
+    <Content Include="Assets\Props\017-cool.png" />
+    <Content Include="Assets\Props\018-shocked.png" />
+    <Content Include="Assets\Props\019-sick.png" />
+    <Content Include="Assets\Props\020-secret.png" />
+    <Content Include="Assets\Props\021-sleeping.png" />
+    <Content Include="Assets\Props\022-surprised-1.png" />
+    <Content Include="Assets\Props\023-shocked-1.png" />
+    <Content Include="Assets\Props\024-happy-1.png" />
+    <Content Include="Assets\Props\025-rich.png" />
+    <Content Include="Assets\Props\026-devil.png" />
+    <Content Include="Assets\Props\027-skull.png" />
+    <Content Include="Assets\Props\028-cat.png" />
+    <Content Include="Assets\Props\029-robot.png" />
+    <Content Include="Assets\Props\030-poo.png" />
+    <Content Include="Assets\Props\031-sick-1.png" />
+    <Content Include="Assets\Props\032-alien.png" />
+    <Content Include="Assets\Props\033-surprised-2.png" />
+    <Content Include="Assets\Props\034-dead.png" />
+    <Content Include="Assets\Props\035-happy-2.png" />
+    <Content Include="Assets\Props\036-shocked-2.png" />
+    <Content Include="Assets\Props\037-cat-1.png" />
+    <Content Include="Assets\Props\038-cowboy.png" />
+    <Content Include="Assets\Props\039-angry-2.png" />
+    <Content Include="Assets\Props\040-thinking-1.png" />
+    <Content Include="Assets\Props\041-laughing-1.png" />
+    <Content Include="Assets\Props\042-injured.png" />
+    <Content Include="Assets\Props\043-smart.png" />
+    <Content Include="Assets\Props\044-silent.png" />
+    <Content Include="Assets\Props\045-happy-3.png" />
+    <Content Include="Assets\Props\046-demon.png" />
+    <Content Include="Assets\Props\047-in-love.png" />
+    <Content Include="Assets\Props\048-tongue-1.png" />
+    <Content Include="Assets\Props\049-angry-3.png" />
+    <Content Include="Assets\Props\050-calm.png" />
+    <Content Include="Assets\Props\051-link.png" />
+    <Content Include="Assets\Props\052-eye.png" />
+    <Content Include="Assets\Props\053-rgb.png" />
+    <Content Include="Assets\Props\054-headphones.png" />
+    <Content Include="Assets\Props\055-video-player.png" />
+    <Content Include="Assets\Props\056-download.png" />
+    <Content Include="Assets\Props\057-upload.png" />
+    <Content Include="Assets\Props\058-analytics.png" />
+    <Content Include="Assets\Props\059-tea-cup.png" />
+    <Content Include="Assets\Props\060-diamond.png" />
+    <Content Include="Assets\Props\061-pyramid.png" />
+    <Content Include="Assets\Props\062-mouse.png" />
+    <Content Include="Assets\Props\063-picture.png" />
+    <Content Include="Assets\Props\064-target.png" />
+    <Content Include="Assets\Props\065-trophy.png" />
+    <Content Include="Assets\Props\066-text.png" />
+    <Content Include="Assets\Props\067-tools.png" />
+    <Content Include="Assets\Props\068-idea.png" />
+    <Content Include="Assets\Props\069-compass.png" />
+    <Content Include="Assets\Props\070-tap.png" />
+    <Content Include="Assets\Props\071-insurance.png" />
+    <Content Include="Assets\Props\072-quality.png" />
+    <Content Include="Assets\Props\073-settings.png" />
+    <Content Include="Assets\Props\074-design-tool-1.png" />
+    <Content Include="Assets\Props\075-smartphone.png" />
+    <Content Include="Assets\Props\076-monitor.png" />
+    <Content Include="Assets\Props\077-graphic-tablet.png" />
+    <Content Include="Assets\Props\078-paper-plane.png" />
+    <Content Include="Assets\Props\079-photo-camera.png" />
+    <Content Include="Assets\Props\080-paint-roller.png" />
+    <Content Include="Assets\Props\082-loading.png" />
+    <Content Include="Assets\Props\083-laptop.png" />
+    <Content Include="Assets\Props\084-startup.png" />
+    <Content Include="Assets\Props\085-promotion.png" />
+    <Content Include="Assets\Props\086-chat.png" />
+    <Content Include="Assets\Props\087-placeholder.png" />
+    <Content Include="Assets\Props\088-shield.png" />
+    <Content Include="Assets\Props\089-shutter.png" />
+    <Content Include="Assets\Props\apple.png" />
+    <Content Include="Assets\Props\blackboard-1.png" />
+    <Content Include="Assets\Props\blackboard.png" />
+    <Content Include="Assets\Props\books.png" />
+    <Content Include="Assets\Props\briefcase.png" />
+    <Content Include="Assets\Props\computer-mouse.png" />
+    <Content Include="Assets\Props\diploma-1.png" />
+    <Content Include="Assets\Props\diploma.png" />
+    <Content Include="Assets\Props\fountain-pen.png" />
+    <Content Include="Assets\Props\glasses.png" />
+    <Content Include="Assets\Props\light-bulb.png" />
+    <Content Include="Assets\Props\medal.png" />
+    <Content Include="Assets\Props\mortarboard.png" />
+    <Content Include="Assets\Props\notebook.png" />
+    <Content Include="Assets\Props\open-book.png" />
+    <Content Include="Assets\Props\paint-brush.png" />
+    <Content Include="Assets\Props\paperclip.png" />
+    <Content Include="Assets\Props\pen.png" />
+    <Content Include="Assets\Props\pencil.png" />
+    <Content Include="Assets\Stickers\Placeholder.png" />
+    <Content Include="Assets\Stickers\StickerPlaceHolder.png" />
+    <Content Include="Properties\Default.rd.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Assets\LockScreenLogo.scale-200.png" />
+    <Content Include="Assets\SplashScreen.scale-200.png" />
+    <Content Include="Assets\Square150x150Logo.scale-200.png" />
+    <Content Include="Assets\Square44x44Logo.scale-200.png" />
+    <Content Include="Assets\Square44x44Logo.targetsize-24_altform-unplated.png" />
+    <Content Include="Assets\StoreLogo.png" />
+    <Content Include="Assets\Wide310x150Logo.scale-200.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Page Include="DeveloperControlPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="EditPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="MainPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="StartScreen.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UploadCompletePage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UploadProgressPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="FirebaseDatabase.net">
+      <Version>3.3.3</Version>
+    </PackageReference>
+    <PackageReference Include="FirebaseStorage.net">
+      <Version>1.0.2</Version>
+    </PackageReference>
+    <PackageReference Include="Google.Apis.Auth">
+      <Version>1.78.0</Version>
+    </PackageReference>
+    <PackageReference Include="Microsoft.NETCore.UniversalWindowsPlatform">
+      <Version>6.1.7</Version>
+    </PackageReference>
+    <PackageReference Include="OpenCvSharp3-AnyCPU">
+      <Version>3.4.1.20180830</Version>
+    </PackageReference>
+    <PackageReference Include="System.Text.Json">
+      <Version>11.0.0</Version>
+    </PackageReference>
+    <PackageReference Include="Win2D.UWP">
+      <Version>1.23.0</Version>
+    </PackageReference>
+    <PackageReference Include="WriteableBitmapEx">
+      <Version>1.5.1</Version>
+    </PackageReference>
+    <PackageReference Include="ZXing.Net.Mobile">
+      <Version>2.4.1</Version>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="IOTCameraBooth_TemporaryKey.pfx" />
+  </ItemGroup>
+  <PropertyGroup Condition=" '$(VisualStudioVersion)' == '' or '$(VisualStudioVersion)' &lt; '14.0' ">
+    <VisualStudioVersion>14.0</VisualStudioVersion>
+  </PropertyGroup>
+  <Import Project="$(MSBuildExtensionsPath)\Microsoft\WindowsXaml\v$(VisualStudioVersion)\Microsoft.Windows.UI.Xaml.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

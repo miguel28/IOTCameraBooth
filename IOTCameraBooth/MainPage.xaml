@@ -1,0 +1,175 @@
+﻿<Page
+    x:Class="IOTCameraBooth.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:IOTCameraBooth"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="#0D0D12">
+
+    <Page.Resources>
+        <SolidColorBrush x:Key="TranslucentBlackBrush" Color="#0D0D12" Opacity="0.45"/>
+
+        <!-- Degradados superior e inferior para contraste con la cámara -->
+        <LinearGradientBrush x:Key="TopVignetteBrush" StartPoint="0.5,0" EndPoint="0.5,1">
+            <GradientStop Color="#CC000000" Offset="0.0"/>
+            <GradientStop Color="#00000000" Offset="1.0"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="BottomVignetteBrush" StartPoint="0.5,1" EndPoint="0.5,0">
+            <GradientStop Color="#E6000000" Offset="0.0"/>
+            <GradientStop Color="#00000000" Offset="1.0"/>
+        </LinearGradientBrush>
+
+        <!-- Estilo táctil para el botón disparador -->
+        <Style x:Key="ShutterButtonStyle" TargetType="Button">
+            <Setter Property="Width" Value="116"/>
+            <Setter Property="Height" Value="116"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid x:Name="RootGrid">
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal"/>
+                                    <VisualState x:Name="PointerOver">
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="OuterRing" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.15"/>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Pressed">
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="InnerCircle" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="0.88" Duration="0:0:0.08"/>
+                                            <DoubleAnimation Storyboard.TargetName="InnerCircle" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="0.88" Duration="0:0:0.08"/>
+                                        </Storyboard>
+                                    </VisualState>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+
+                            <Ellipse x:Name="OuterRing" Stroke="White" StrokeThickness="4" Opacity="0.85"/>
+
+                            <Ellipse x:Name="InnerCircle" Margin="10" Fill="#26FFFFFF" RenderTransformOrigin="0.5,0.5">
+                                <Ellipse.RenderTransform>
+                                    <ScaleTransform ScaleX="1" ScaleY="1"/>
+                                </Ellipse.RenderTransform>
+                            </Ellipse>
+
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Page.Resources>
+
+    <Grid Background="#0D0D12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Vista previa de la cámara a pantalla completa -->
+        <CaptureElement x:Name="PreviewControl"
+                        Grid.Row="0" Grid.RowSpan="3"
+                        Grid.Column="0" Grid.ColumnSpan="3"
+                        Stretch="UniformToFill"/>
+
+        <!-- Viñetas superior e inferior -->
+        <Border Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3"
+                Background="{StaticResource TopVignetteBrush}"
+                IsHitTestVisible="False"/>
+
+        <Border Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3"
+                Background="{StaticResource BottomVignetteBrush}"
+                IsHitTestVisible="False"/>
+
+        <!-- Marco sutil estilo visor fotográfico -->
+        <Border Grid.Row="0" Grid.RowSpan="3"
+                Grid.Column="0" Grid.ColumnSpan="3"
+                Margin="24"
+                BorderBrush="#26FFFFFF"
+                BorderThickness="1"
+                CornerRadius="24"
+                IsHitTestVisible="False"/>
+
+        <!-- Píldora de instrucciones -->
+        <Border x:Name="BorderInstructions"
+                Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Bottom"
+                Margin="24,0,24,16"
+                Padding="28,12"
+                CornerRadius="30"
+                Background="#73000000"
+                BorderBrush="#33FFFFFF"
+                BorderThickness="1">
+            <TextBlock x:Name="TextBlockInstructions"
+                       Text=""
+                       TextWrapping="Wrap"
+                       FontFamily="Segoe UI Variable Display, Segoe UI"
+                       FontSize="42"
+                       FontWeight="SemiBold"
+                       CharacterSpacing="40"
+                       Foreground="White"
+                       TextAlignment="Center"/>
+        </Border>
+
+        <!-- Temporizador gigante centrado con círculo oscuro detrás -->
+        <Grid x:Name="GridTimer"
+              Visibility="Collapsed"
+              Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3"
+              HorizontalAlignment="Center"
+              VerticalAlignment="Center"
+              IsHitTestVisible="False">
+
+            <Ellipse Width="190" Height="190"
+                     Fill="#80000000"
+                     Stroke="#59FFFFFF"
+                     StrokeThickness="2"/>
+
+            <TextBlock x:Name="TextBlockTimer"
+                       Text=""
+                       FontFamily="Segoe UI Variable Display, Segoe UI"
+                       FontSize="110"
+                       FontWeight="Bold"
+                       Foreground="White"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       TextAlignment="Center"/>
+        </Grid>
+
+        <!-- Botón disparador y etiqueta inferior -->
+        <StackPanel x:Name="ShutterPanel"
+                    Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Bottom"
+                    Margin="0,0,0,42">
+            <Button x:Name="CameraButton"
+                    Style="{StaticResource ShutterButtonStyle}"
+                    Click="CameraButton_Click">
+                <Viewbox MaxHeight="54" MaxWidth="54">
+                    <Image Source="/Assets/Buttons/CameraButton.png"/>
+                </Viewbox>
+            </Button>
+            <TextBlock Text="TOCA PARA TOMAR FOTO"
+                       Margin="0,10,0,0"
+                       FontFamily="Segoe UI"
+                       FontSize="14"
+                       FontWeight="SemiBold"
+                       CharacterSpacing="120"
+                       Foreground="#CCFFFFFF"
+                       HorizontalAlignment="Center"/>
+        </StackPanel>
+    </Grid>
+</Page>
