@@ -21,8 +21,6 @@ namespace IOTCameraBooth
     public sealed partial class UploadProgressPage : Page
     {
         // Reemplaza con los datos de tu archivo client_secret_...json
-        //private const string ClientId = "144079547022-tc95hvl9n7u850u69idj8sn58ee29vln.apps.googleusercontent.com";
-        //private const string ClientSecret = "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";
         private const string AlbumTitle = "Boda Rubí y Miguel - Fotos";
 
 
